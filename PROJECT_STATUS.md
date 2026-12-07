@@ -1,19 +1,36 @@
-# AECS checkpoint
-- Phase 0 complete: confirmed empty repo, user authorized fresh Next.js build and GitHub upload.
-- Phase 1 validated: TypeScript, production build and browser rendering pass. Headquarters uses procedural architecture, no raster stand-in.
-- Phase 2 validated: connected camera travel and About dialog open/close/focus tested in browser; TypeScript passes. Team and achievements await approved content.
-- Phase 3 validated: globe renders real Natural Earth boundaries and land dots; Canada selection and official-source dialog tested. TypeScript passes. Six official study links included; New Zealand returned rate limiting during direct check.
-- Phase 4 validated: TypeScript passes; browser research dialog opens with official course, admissions and fee links. All source endpoints respond except Melbourne, which blocks automated fetches (403). Institutions are independent research references, never represented as AECS partners.
-- Phase 5 validated: TypeScript and 8 enquiry tests pass (validation, size limits, origin checks, proxy-host compatibility, rate limiting, delivery success/failure and unavailable backend). Browser confirms brief download and disabled send with explicit unavailable notice.
-- Phase 6 implementation validated by TypeScript: connected gallery, approved-story content model, local image loading and truthful empty state. Approved student stories remain an external content dependency; editorial completion is pending.
-- Phase 7 validated: final contact dialog, truthful contact availability and illuminated return to headquarters tested in browser; TypeScript passes.
-- Phase 8 engineering pass validated: production build and TypeScript pass. Browser checks cover desktop, 390×844 and 375×667 phone layouts, tablet bounds, chapter menu, dialogs, country selection, institution research, brief download and portal return. No production browser errors observed in final checked flows.
-- Performance: HQ fins are instanced; globe uses one point draw and one line draw; renderer DPR is capped at 1.5 and neighboring environments load lazily. No physical low-end-device benchmark or measured FPS claim is made.
-- Accessibility/fallback: short-phone overlap fixed; chapter focus and dialog-switch focus preserved; menu travel resumes Lenis; simple view removes WebGL and switches back successfully. System reduced motion selects the same lightweight branch and disables motion through CSS; OS preference emulation was not separately exercised in the browser.
-- HTTP integration: home/privacy/status return 200; invalid enquiry 400, configured-origin valid enquiry without a backend 503, foreign origin 403. Webhook delivery success/failure is tested with a mock; no real AECS delivery endpoint was supplied.
-- Architecture: one Canvas; continuous shared floor and spine; camera spline follows native document scroll; Lenis smooths desktop input; HTML overlays stay outside WebGL.
-- Current status: engineering implementation for phases 0–8 is delivered. Editorial content and live service dependencies below remain open; this is not yet a fully connected production launch.
-- Missing approved content: actual logo, business contact details, partner universities, staff, student stories and backend configuration. Do not invent these.
-- References: visited all six in browser. Adopt sparse persistent controls, scroll choreography, material detail and efficient globe geometry. Igloo remained at its loader; no fidelity claim made.
-- Exact next task: supply original AECS brand assets and approved business/staff/student/partner content, configure a real HTTPS enquiry receiver and booking service, finalize the privacy notice, test actual receipt, then deploy to a Node-capable Next.js host and run device performance checks.
-- Delivery: source uploaded to the repository's main branch; no public hosting deployment was requested or performed.
+# AECS Infinite Journey — architectural upgrade
+
+## Existing deployment
+- Production: https://aecs-infinite-journey.vercel.app
+- Vercel project prj_5LLQs1Xj9PxlWcCruIesesB8tikl; team iamsamshad7-gmailcoms-projects.
+- Baseline source: de25134721e8682218bf6f9d892fa114ed361366.
+
+## Upgrade stages
+1. Audit complete: retained Next.js, the persistent Canvas, chapter navigation, Lenis, content drawers and validated enquiry endpoint. Identified sparse architecture, unchoreographed wall-crossing risks, scene unloading and absent AECS source content.
+2. Architecture foundation complete: layered portal headquarters, curtain-wall facade and instanced fins, canopy, reflecting pools, paving and original-logo signage. Furnished reception, room shells, furniture, material finishes and physical connecting passages share reusable components.
+3. Environments complete: illuminated labelled Earth with direct dragging and country selection; six distinct research exhibits; furnished counselling room; attributed review exhibition with original Pearson award photographs; nested final portal and real contact console.
+4. Verified source content integrated: user supplied https://aecs-public.vercel.app/. Original logo, leadership portraits, business contact details, office location/hours, short attributed review excerpts and recognition photographs are reused. Four programme titles were checked on official institution pages on 7 December 2026. No university partnership or overseas outcome is invented; no reviewer portrait is fabricated.
+5. Camera and interaction fixes: separate position/gaze splines; central-door-aligned control points; continuous mobile approach blend; navigation awaits module preload; upcoming scenes load early and visited scenes remain mounted; hidden ancestors excluded from raycasts; native pointer cancellation resets globe dragging.
+
+## Validation
+- Both production builds and TypeScript passed, including the final build with review fixes.
+- Source reviewer confirmed all three reported defects resolved. 13 tests cover camera path, mobile blend continuity, hidden-scene hit testing and enquiry validation/delivery states. Last test run passed.
+- Native Edge browser checks: all seven environments; reception/team drawer; direct globe rotation; official programme/admission/fee links; consultation and WhatsApp review; attributed student review; contact/booking/map links; final return to headquarters.
+- Responsive checks: 390×844 and 375×667 phones; 834×1112 tablet; compact desktop. Short-screen footer overlap corrected. Reduced-motion preference emulated, lightweight view confirmed and normal preference restored.
+- Browser console in checked production session: no errors; existing dependency THREE.Clock deprecation warning only.
+- Mechanical design detector unavailable after its plugin files were removed from the session. Source review and native browser inspection performed instead. No measured device FPS or independent visual certification is claimed.
+
+## Remaining / delivery
+- Direct webhook delivery still needs AECS_ENQUIRY_WEBHOOK_URL; existing AECS counselling page, email, phone, map and prepared WhatsApp requests work independently. A request never claims appointment confirmation.
+- Published reviews describe exam support; no student portrait or admission/visa result has been inferred. Add consented student portraits or further verified stories only when supplied.
+- GitHub push is blocked: its connector was removed and Git Credential Manager has no noninteractive authentication. Reconnect GitHub to sync this upgrade; do not assume main contains it. Source ZIP and local commit will preserve the work.
+- Vercel production upgrade is READY: dpl_GAxL5Y5VqLMpRUervTgKAniwki8q. Public URL https://aecs-infinite-journey.vercel.app verified in native Edge and by unauthenticated HTTP; home, original logo, local font, award photograph, privacy and API status return 200. The live loading state completes. Source was deployed directly from the tested local checkout; GitHub synchronization is still pending.
+
+## Performance repair — 7 December 2026
+- Removed both per-frame whole-world reflection/blur passes. Pools retain environment-map reflections.
+- Demand rendering follows scroll, pointer interaction and globe interpolation; pauses behind menus/forms and in hidden tabs.
+- Camera updates precede room culling; only nearby rooms draw. Shadow maps refresh when room visibility changes, instead of every frame.
+- Pixel ratio capped at 1 (previously 1.4); opaque architectural slabs use Standard materials and rounded geometry has fewer segments.
+- Opt-in ?profile=1 diagnostics show actual render counts. Native Edge observed 0 frames per two seconds at rest in headquarters, destination centre, university gallery and exit, with travel and country selection waking rendering. Not a cross-device FPS benchmark.
+- TypeScript, all 13 tests and production build passed. Consultation overlay opened/closed successfully; globe selection and dragging checked.
+- Release: syncing restored GitHub connection and publishing to existing production project.

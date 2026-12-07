@@ -1,30 +1,40 @@
 import { useMemo } from 'react';
+
 import * as THREE from 'three';
 import BlockInstances from '../architecture/BlockInstances';
-const fins=Array.from({length:48},(_,i)=>({position:[i<24?-14.55:14.55,6,-9+(i%24)*.6] as [number,number,number],scale:[.15,12,.13] as [number,number,number]}));
-
-function Block({ p, s, dark = false }: { p: [number,number,number]; s: [number,number,number]; dark?: boolean }) {
-  return <mesh position={p} scale={s} castShadow receiveShadow><boxGeometry/><meshStandardMaterial color={dark?'#17374d':'#d6e1e7'} roughness={dark?.15:.3} metalness={dark?.7:.25}/></mesh>;
-}
-export default function Headquarters() {
-  const arch = useMemo(() => {
-    const shape = new THREE.Shape();
-    shape.moveTo(-11,0); shape.lineTo(-11,15); shape.quadraticCurveTo(-11,20,-6,20); shape.lineTo(6,20); shape.quadraticCurveTo(11,20,11,15); shape.lineTo(11,0); shape.lineTo(6,0); shape.lineTo(6,12); shape.quadraticCurveTo(6,15,3,15); shape.lineTo(-3,15); shape.quadraticCurveTo(-6,15,-6,12); shape.lineTo(-6,0); shape.closePath();
-    return new THREE.ExtrudeGeometry(shape,{depth:8,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.22,bevelThickness:.22});
-  }, []);
-  return <group position={[1,0,0]}>
-    {[0,1,2].map(i=><Block key={i} p={[0,i*.18,2]} s={[31-i*2,.18,25-i*2]}/>)}
-    <mesh geometry={arch} position={[0,.5,-4]} castShadow receiveShadow><meshStandardMaterial color="#d9e3e9" roughness={.26} metalness={.3}/></mesh>
-    <Block p={[-12,6,-2]} s={[5,12,15]} dark/><Block p={[12,6,-2]} s={[5,12,15]} dark/>
-    <BlockInstances transforms={fins}/>
-    {Array.from({length:8},(_,i)=><Block key={i} p={[0,16.2+i*.45,4.28]} s={[13,.05,.1]} dark/>)}
-    <mesh position={[0,8,-.8]}><boxGeometry args={[11.6,14,.15]}/><meshPhysicalMaterial color="#39728a" metalness={.75} roughness={.12} transparent opacity={.35}/></mesh>
-    <Block p={[0,.7,7.5]} s={[5,.2,10]} dark/>
-    <mesh position={[-3.2,4,4.9]}><boxGeometry args={[.09,7,.09]}/><meshStandardMaterial color="#f28a00" emissive="#f28a00" emissiveIntensity={3}/></mesh>
-    <mesh position={[3.2,4,4.9]}><boxGeometry args={[.09,7,.09]}/><meshStandardMaterial color="#f28a00" emissive="#f28a00" emissiveIntensity={3}/></mesh>
-    <mesh position={[0,7.5,4.9]}><boxGeometry args={[6.5,.09,.09]}/><meshStandardMaterial color="#f28a00" emissive="#f28a00" emissiveIntensity={3}/></mesh>
-    <pointLight position={[0,5,6]} intensity={65} color="#ff9c40" distance={18}/>
-    {[-1,1].map(side=><group key={side}><Block p={[side*11,.55,17]} s={[.15,.12,15]}/><mesh position={[side*11,.63,17]}><boxGeometry args={[.04,.03,15]}/><meshStandardMaterial color="#e6bc7f" emissive="#f28a00" emissiveIntensity={2}/></mesh></group>)}
-    <mesh position={[0,6,-5]} rotation={[0,0,0]}><torusGeometry args={[3.8,.025,8,100]}/><meshStandardMaterial color="#f28a00" emissive="#f28a00" emissiveIntensity={2}/></mesh>
-  </group>;
+import BrandSign from '../architecture/BrandSign';
+import { Slab,LightStrip,Label3D,Planter } from '../architecture/InteriorKit';
+const fins=Array.from({length:68},(_,i)=>({position:[i<34?-17+i*.3:7.1+(i-34)*.3,7,5.25] as [number,number,number],scale:[.09,13.2,.5] as [number,number,number]}));
+const pavers=Array.from({length:12},(_,i)=>({position:[0,-.015,5+i*1.8] as [number,number,number],scale:[8,.12,1.72] as [number,number,number]}));
+export default function Headquarters(){
+ const arch=useMemo(()=>{
+  const s=new THREE.Shape();s.moveTo(-7,0);s.lineTo(-7,14);s.quadraticCurveTo(-7,18,-3,18);s.lineTo(3,18);s.quadraticCurveTo(7,18,7,14);s.lineTo(7,0);s.lineTo(5.7,0);s.lineTo(5.7,13.7);s.quadraticCurveTo(5.7,16.5,2.8,16.5);s.lineTo(-2.8,16.5);s.quadraticCurveTo(-5.7,16.5,-5.7,13.7);s.lineTo(-5.7,0);s.closePath();
+  return new THREE.ExtrudeGeometry(s,{depth:2.2,bevelEnabled:true,bevelSegments:4,bevelSize:.15,bevelThickness:.15,curveSegments:24});
+ },[]);
+ return <group>
+  <Slab position={[0,-.5,-1]} size={[38,.75,33]} color="#9aacb6"/>
+  <Slab position={[0,-.15,0]} size={[36,.15,30]} color="#b4c1c9"/>
+  <BlockInstances transforms={pavers} color="#a0b0bb"/>
+  {[-1,1].map(side=><group key={side}>
+   <Slab position={[side*12.2,7,-3.4]} size={[10.4,14,16]} color="#102f49" radius={.2}/>
+   {[1.1,5.4,9.7,13.8].map(y=><group key={y}><Slab position={[side*12.2,y,4.8]} size={[10.8,.23,1.2]}/><LightStrip position={[side*12.2,y-.17,4.85]} size={[10.2,.035,.04]} color="#bfd9ea" intensity={.6}/></group>)}
+   {[3.2,7.5,11.7].map(y=><mesh key={y} position={[side*12.2,y,4.58]}><planeGeometry args={[10,3.7]}/><meshPhysicalMaterial color="#4f819a" roughness={.08} metalness={.68} clearcoat={1} envMapIntensity={1.8}/></mesh>)}
+   <Slab position={[side*17.6,7,-3.4]} size={[.3,14.5,17]}/><Slab position={[side*12.2,14.2,-3.4]} size={[11.4,.55,17.3]}/>
+   <Planter position={[side*8.5,.1,10]} scale={1.4}/><Planter position={[side*16,.1,9]} scale={1.2}/>
+   <Slab position={[side*5.2,.12,17]} size={[.14,.2,20]} material="metal"/><LightStrip position={[side*5.2,.24,17]} size={[.05,.03,20]} intensity={1.3}/>
+   <Slab position={[side*10,.05,21]} size={[7,.1,10]} material="navy"/>
+   <mesh rotation={[-Math.PI/2,0,0]} position={[side*10,.12,21]}><planeGeometry args={[6.6,9.6]}/><meshStandardMaterial roughness={.16} color="#133c58" metalness={.8} envMapIntensity={1.5}/></mesh>
+   {Array.from({length:4},(_,i)=><group key={i}><Slab position={[side*5.8,.65,10+i*5]} size={[.22,1.3,.22]} material="navy"/><LightStrip position={[side*5.8,1.05,10+i*5]} size={[.24,.05,.24]} intensity={2}/></group>)}
+  </group>)}
+  <BlockInstances transforms={fins} color="#9ab0bc"/>
+  {[0,1,2].map(i=><mesh key={i} geometry={arch} position={[0,0,4.2-i*2.2]} castShadow receiveShadow><meshStandardMaterial color={i===0?'#d6e1e7':'#91a6b4'} roughness={.32} metalness={.2}/></mesh>)}
+  <Slab position={[0,10,6.8]} size={[15,.4,7]} material="navy" radius={.12}/>
+  {[-4,-2,0,2,4].map(x=><LightStrip key={x} position={[x,9.76,7]} size={[.045,.035,5.5]} color="#d4e5f3" intensity={1.3}/>)}
+  <BrandSign position={[0,13.2,6.6]} width={2.2}/>
+  <Label3D text="ABROAD EDUCATION" position={[0,8.8,7.1]} size={.37} maxWidth={8}/>
+  <Label3D text="Your global journey begins here" position={[0,8.1,7.1]} size={.2} color="#c5d5e2"/>
+  {[-1,1].map(side=><group key={side}><Slab position={[side*4.9,3.8,4.4]} size={[.12,7.6,.15]} material="metal"/><Slab position={[side*4.4,3.8,4.4]} size={[.9,7.5,.06]} material="glass"/><LightStrip position={[side*5.55,4.6,4.4]} size={[.045,9.2,.045]} intensity={1.3}/></group>)}
+  <pointLight position={[0,7,7]} intensity={70} color="#ffcf91" distance={19}/>
+  <Label3D text="AECS / KATHMANDU" position={[13.5,2,5]} size={.32} maxWidth={7}/>
+ </group>;
 }

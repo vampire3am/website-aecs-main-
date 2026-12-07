@@ -11,6 +11,6 @@ One continuous architectural world, cinematic scroll travel, no avatar. Accessib
 ## Brand commitments
 AECS — Abroad Education Consultancy Services. Navy #072B62, orange #F28A00, white. Never invent or redraw a logo.
 ## Evidence
-No original logo, team, student media, university partnerships, business contacts or backend credentials supplied. Render the company name as plain text, disclose unavailable content, and never invent outcomes. Destination guidance must link to official sources.
+The user supplied https://aecs-public.vercel.app/ as the AECS source. Original logo, two leadership portraits, Pearson award photographs, short attributed review excerpts, business contacts and counselling/WhatsApp routes are integrated. University partnerships and admission/visa outcomes are not inferred. No direct enquiry webhook credentials or student portrait permissions were supplied.
 ## Delivery
 Source uploaded to vampire3am/website-aecs-main-. Deployment is a separate step; no live hosting is claimed.

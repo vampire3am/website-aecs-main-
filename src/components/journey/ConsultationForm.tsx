@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { destinations } from '@/lib/destinations';
 import { levels, validateEnquiry, type Enquiry } from '@/lib/enquiry';
 import { Arrow } from './Icons';
+import {contact} from '@/lib/site';
 export default function ConsultationForm({ destination }: { destination:string }) {
   const [form,setForm]=useState<Enquiry>({name:'',email:'',destination,level:'Not sure yet',subject:'',message:'',preferredDate:'',consent:false,website:''});
   const [available,setAvailable]=useState<boolean|null>(null);
@@ -29,9 +30,11 @@ export default function ConsultationForm({ destination }: { destination:string }
     <label>Your questions and goals <span>(optional)</span><textarea name="message" rows={4} maxLength={3000} value={form.message} onChange={e=>update('message',e.target.value)}/></label>
     <div className="honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={e=>update('website',e.target.value)}/></label></div>
     <label className="consent-label"><input type="checkbox" checked={form.consent} onChange={e=>update('consent',e.target.checked)}/><span>I agree to be contacted about this enquiry. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy information</a></span></label>
-    {available===false&&<p className="form-notice">Online enquiries are not connected yet. Save your brief below so you are ready for your conversation.</p>}
+    {available===false&&<p className="form-notice">Send your brief to the AECS front desk through WhatsApp, or save a copy. Direct website delivery is not connected.</p>}
     {result&&<p className={`form-result ${result.kind}`} role={result.kind==='error'?'alert':'status'}>{result.text}</p>}
     <div className="form-actions"><button type="submit" className="primary-action" disabled={pending||available!==true}>{pending?'Sending…':available===null?'Checking availability…':'Send enquiry'}<Arrow/></button><button type="button" className="save-brief" onClick={save}>Save my brief<Arrow diagonal/></button></div>
+    <a className="source-link" href={`${contact.whatsapp}?text=${encodeURIComponent(`Hello AECS, I would like a counselling consultation.\nName: ${form.name}\nDestination: ${form.destination}\nStudy level: ${form.level}\nSubject: ${form.subject}\nPreferred date (UTC): ${form.preferredDate||'To discuss'}\nQuestions: ${form.message}`)}`} target="_blank" rel="noopener noreferrer">Review my request in WhatsApp<Arrow diagonal/></a>
+    <p className="content-note">WhatsApp opens with your brief for you to review and send. This does not confirm an appointment.</p>
     {saved&&<p role="status" className="content-note">Your brief has been downloaded. No enquiry has been sent.</p>}
   </form></>;
 }

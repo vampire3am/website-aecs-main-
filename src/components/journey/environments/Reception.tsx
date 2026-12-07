@@ -1,16 +1,21 @@
-import { Stone } from '../World';
-
-export default function Reception({ onSelect }: { onSelect: (section: string) => void }) {
-  return <group position={[0,0,-32]}>
-    <Stone position={[0,.1,0]} scale={[30,.4,32]}/>
-    {[-1,1].map(side=><group key={side}>
-      {Array.from({length:6},(_,i)=><Stone key={i} position={[side*13,6,-13+i*5]} scale={[.7,12,.7]}/>)}
-      <mesh position={[side*13,6,0]}><boxGeometry args={[.08,12,30]}/><meshPhysicalMaterial color="#6f9fb1" transparent opacity={.13} roughness={.1} metalness={.6} side={2}/></mesh>
-    </group>)}
-    <Stone position={[0,12,0]} scale={[27,.5,29]}/>
-    <mesh rotation={[Math.PI/2,0,0]} position={[0,11.7,0]}><torusGeometry args={[6,.07,8,100]}/><meshStandardMaterial color="#f3f4ea" emissive="#c9e2ff" emissiveIntensity={2}/></mesh>
-    <group onClick={e=>{e.stopPropagation();onSelect('about');}} onPointerOver={()=>{document.body.style.cursor='pointer';}} onPointerOut={()=>{document.body.style.cursor='';}}><Stone position={[3,1.4,-2]} scale={[8,2.4,3]} color="#adc1cc"/><mesh position={[3,2.7,-2]}><boxGeometry args={[8.5,.12,3.5]}/><meshStandardMaterial color="#143c53" roughness={.16} metalness={.8}/></mesh></group>
-    {['about','team','achievements'].map((name,i)=><group key={name} position={[7,4,-9+i*8]} onClick={e=>{e.stopPropagation();onSelect(name);}}><Stone position={[0,0,0]} scale={[.25,5,4]} color="#234b66"/><mesh position={[-.2,0,0]}><boxGeometry args={[.04,4.6,3.6]}/><meshStandardMaterial color="#f28a00" emissive="#f28a00" emissiveIntensity={.25}/></mesh></group>)}
-    <pointLight position={[1,7,-3]} color="#b8ddff" intensity={80} distance={30}/>
-  </group>;
+import BrandSign from '../architecture/BrandSign';
+import { RoomShell,Slab,LightStrip,LoungeChair,Planter,Pendant,ResourceTotem,Monitor,BookStack,Label3D } from '../architecture/InteriorKit';
+export default function Reception({onSelect}:{onSelect:(section:string)=>void}){
+ return <group position={[0,0,-32]}>
+  <RoomShell depth={36} width={33} openSides/>
+  <Slab position={[7,5,-11.9]} size={[13,9,.35]} material="navy" radius={.15}/>
+  <BrandSign position={[7,6.3,-11.65]} width={2.5}/>
+  <Label3D text="ABROAD EDUCATION CONSULTANCY SERVICES" position={[7,3.7,-11.6]} size={.26} maxWidth={10}/>
+  <group position={[7,0,-6]} onClick={e=>{e.stopPropagation();onSelect('about');}}>
+   <Slab position={[0,1.5,0]} size={[9.5,2.8,3.2]} radius={.45} color="#bdcbd3"/><Slab position={[0,2.96,0]} size={[9.8,.18,3.5]} radius={.08} material="navy"/>
+   <LightStrip position={[0,.5,1.62]} size={[8.6,.04,.04]} intensity={1.4}/><Monitor position={[-2,3.1,-.4]}/><BookStack position={[2,3.1,.4]}/>
+   <Label3D text="RECEPTION" position={[0,1.65,1.63]} size={.34} color="#173b59"/>
+  </group>
+  <Pendant position={[7,9,-5]} radius={3.8}/>
+  <group position={[-10,0,0]}><LoungeChair position={[-1.8,0,1]} rotation={.45}/><LoungeChair position={[1.8,0,1]} rotation={-.45}/><Slab position={[0,.75,3.5]} size={[2.8,.17,1.6]} radius={.2} material="wood"/><Slab position={[0,.37,3.5]} size={[.5,.7,.5]} material="metal"/><BookStack position={[0,.9,3.5]}/></group>
+  <Planter position={[-13,0,-11]} scale={1.4}/><Planter position={[13,0,10]} scale={1.3}/>
+  {['About AECS','Our team','Achievements'].map((title,i)=><ResourceTotem key={title} position={[7+i*3.5,0,7]} title={title} subtitle="Select to explore" onClick={()=>onSelect(['about','team','achievements'][i])}/>)}
+  <Label3D text="GLOBAL DESTINATION CENTRE" position={[0,10,-17.7]} size={.3} color="#cfdee7" maxWidth={8}/>
+  <pointLight position={[7,7,-4]} intensity={110} color="#ffe4c2" distance={24}/><pointLight position={[-10,7,2]} intensity={65} color="#c3ddf2" distance={20}/>
+ </group>;
 }

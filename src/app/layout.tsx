@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/urbanist';
 import './globals.css';
+import './upgrade.css';
 
 export const metadata: Metadata = {
   title: 'AECS — A world of possibility',

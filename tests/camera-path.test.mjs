@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {cameraPoints,cameraTargets,clampProgress,chapterForProgress,sceneRange,mobileApproachBlend} from '../src/lib/camera-path.ts';
+import {isSceneObjectVisible} from '../src/lib/scene-events.ts';
+test('seven chapter compositions have four travel steps per segment',()=>{assert.equal(cameraPoints.length,25);assert.equal(cameraTargets.length,7);for(let i=1;i<cameraPoints.length;i++){assert.ok(cameraPoints[i][2]<cameraPoints[i-1][2],'camera must advance through the world');assert.ok(cameraPoints[i].every(Number.isFinite));}});
+test('interior travel stays inside the clear central aisle',()=>{for(const [x,y,z] of cameraPoints.filter(p=>p[2]<0)){assert.ok(Math.abs(x)<4);assert.ok(y>=4&&y<8);assert.ok(z>=-224);}});
+test('progress clamps overscroll and preload range includes both neighboring spaces',()=>{assert.equal(clampProgress(-1),0);assert.equal(clampProgress(3),1);assert.equal(clampProgress(NaN),0);for(let i=0;i<7;i++){assert.equal(chapterForProgress(i/6),i);const [low,high]=sceneRange(i/6);assert.ok(low<=i&&high>=i);assert.ok(low>=0&&high<=6);}});
+test('phone framing tapers continuously before entering the building',()=>{assert.equal(mobileApproachBlend(0),1);assert.equal(mobileApproachBlend(.12),0);for(let p=.001;p<=.2;p+=.001){assert.ok(Math.abs(mobileApproachBlend(p)-mobileApproachBlend(p-.001))<.02);assert.ok(mobileApproachBlend(p)<=mobileApproachBlend(p-.001));}});
+test('raycasts reject invisible scene ancestors and visible children inside them',()=>{const root={visible:true,parent:null};const scene={visible:false,parent:root};const object={visible:true,parent:scene};assert.equal(isSceneObjectVisible(object),false);scene.visible=true;assert.equal(isSceneObjectVisible(object),true);object.visible=false;assert.equal(isSceneObjectVisible(object),false);});

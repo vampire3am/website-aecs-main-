@@ -89,7 +89,7 @@ Orange marks primary actions, active navigation, focus and architectural light. 
 
 Use Urbanist Variable throughout, loaded locally through @fontsource-variable/urbanist, with sans-serif fallback. Display headings use two lines and a quieter blue second line. Compact labels support the large, lightly weighted display; drawer prose uses a comfortable reading measure (64ch maximum).
 
-AECS is plain text, currently with an orange period. No original logo was supplied; this treatment is not a logo asset.
+The original AECS logo from the supplied public website appears in the header and architectural signage. Preserve its aspect ratio and original artwork. The adjacent AECS name is plain text.
 
 ## Layout
 
@@ -124,3 +124,6 @@ Buttons, fields, destination selectors and the drawer are rectangular. Circles b
 - Don't replace the journey with stacked marketing sections or a card grid.
 - Don't introduce pill buttons, a second typeface or invented branding.
 - Don't fabricate student outcomes, partnerships, portraits or business details.
+
+## Architectural upgrade notes
+The facade uses three nested extruded portals, curtain-wall bays, instanced fins, a canopy, a paved approach and bounded-resolution reflecting pools. Interiors share detailed floors, mullions, ceiling slats, illuminated openings, material finishes and authored furniture. Keep the central travel aisle clear. Camera control points live in src/lib/camera-path.ts, with intermediate door-aligned positions and a separate gaze spline. Mobile changes field of view instead of moving the camera through walls. Scene imports preload ahead; visited scenes stay mounted and visibility follows camera distance. All principal copy remains HTML. 3D labels use the local Urbanist TTF, and authentic photographs retain source attribution. On short desktop windows, copy uses a 44px display and tighter vertical spacing to clear the footer.

@@ -9,6 +9,9 @@ import { destinations, type DestinationId } from '@/lib/destinations';
 import { universities } from '@/lib/universities';
 import JourneyDetails from './JourneyDetails';
 import { studentStories } from '@/content/students';
+import Image from 'next/image';
+import { prepareJourney } from './scene-loading';
+import {chapterForProgress} from '@/lib/camera-path';
 
 const World = dynamic(() => import('./World'), { ssr: false, loading: () => <div className="world-loading">Preparing your journey<span className="loading-line" /></div> });
 
@@ -39,7 +42,13 @@ export default function Journey() {
   const [reduced, setReduced] = useState(false);
   const [ready, setReady] = useState(false);
   const [load, setLoad] = useState(0);
+  const [travelling,setTravelling]=useState(false);
+  const [travelError,setTravelError]=useState('');
+  const navigationRequest=useRef(0);
   const [supported, setSupported] = useState<boolean | null>(null);
+  const worldFailure=useCallback(()=>setSupported(false),[]);
+  const worldReady=useCallback(()=>setReady(true),[]);
+  const restoredLocation=useRef(false);
   const lenis = useRef<Lenis | null>(null);
   const heading=useRef<HTMLHeadingElement>(null);
   const pendingFocus=useRef<number|null>(null);
@@ -64,7 +73,7 @@ export default function Journey() {
     const scroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       progress.current = max > 0 ? Math.max(0,Math.min(1,scrollY / max)) : 0;
-      setActive(Math.min(chapters.length - 1, Math.round(progress.current * (chapters.length - 1))));
+      setActive(chapterForProgress(progress.current));
     };
     const resize=()=>{const top=progress.current*(document.documentElement.scrollHeight-innerHeight);lenis.current?.resize();if(lenis.current)lenis.current.scrollTo(top,{immediate:true});else window.scrollTo({top,behavior:'instant'});scroll();};
     addEventListener('scroll', scroll, { passive: true });
@@ -76,8 +85,16 @@ export default function Journey() {
     return () => { removeEventListener('scroll', scroll); removeEventListener('resize', resize); lenis.current?.destroy(); lenis.current = null; };
   }, [reduced, simple]);
 
-  const go = (index: number) => {
+  const go = async (index: number) => {
     setMenu(false);
+    const request=++navigationRequest.current;
+    setTravelError('');
+    if(!simple&&!reduced&&supported!==false){
+      setTravelling(true);
+      try{await prepareJourney(active,index);}catch{if(request===navigationRequest.current){setTravelling(false);setTravelError('This space could not load. Try again or use simple view.');}return;}
+      if(request!==navigationRequest.current)return;
+      setTravelling(false);
+    }
     pendingFocus.current=index;
     lenis.current?.start();
     const top = (document.documentElement.scrollHeight - innerHeight) * index / Math.max(1, chapters.length - 1);
@@ -88,19 +105,22 @@ export default function Journey() {
   useEffect(()=>{if(pendingFocus.current===active){pendingFocus.current=null;requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));}},[active]);
   const restart=()=>{
     if(looping)return;
+    ++navigationRequest.current;setTravelling(false);
     if(reduced||simple){go(0);return;}
     setLooping(true);
     timers.current.push(setTimeout(()=>{lenis.current?.scrollTo(0,{immediate:true});window.scrollTo({top:0,behavior:'instant'});progress.current=0;pendingFocus.current=0;setActive(0);setReset(n=>n+1);history.replaceState(null,'','#headquarters');},600));
     timers.current.push(setTimeout(()=>setLooping(false),1400));
   };
-  useEffect(()=>()=>timers.current.forEach(clearTimeout),[]);
+  useEffect(()=>()=>{timers.current.forEach(clearTimeout);++navigationRequest.current;},[]);
 
   useEffect(() => {
+    if(supported===null||restoredLocation.current)return;
+    restoredLocation.current=true;
     const index = chapters.findIndex(c => c.id === location.hash.slice(1));
     if (index > 0) requestAnimationFrame(() => go(index));
     // Initial fragment is restored once, without fighting the scroll controller.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [supported,reduced,simple]);
 
   useEffect(() => {
     if (!menu) return;
@@ -124,12 +144,12 @@ export default function Journey() {
   return <>
     <a className="skip-link" href="#journey-content">Skip to journey content</a>
     <div className={`world-shell ${fallback ? 'is-simple' : ''}`} aria-hidden="true">
-      {!fallback && supported && <WorldBoundary onFailure={() => setSupported(false)}><World progress={progress} active={active} onReady={() => setReady(true)} onProgress={setLoad} onSelect={setPanel} selected={country} onCountry={selectCountry} turn={turn} university={university} onUniversity={selectUniversity} onStory={selectStory} reset={reset} onReturn={restart} onFailure={() => setSupported(false)}/></WorldBoundary>}
+      {!fallback && supported && <WorldBoundary onFailure={worldFailure}><World paused={menu||!!panel} progress={progress} active={active} onReady={worldReady} onProgress={setLoad} onSelect={setPanel} selected={country} onCountry={selectCountry} turn={turn} university={university} onUniversity={selectUniversity} onStory={selectStory} reset={reset} onReturn={restart} onFailure={worldFailure}/></WorldBoundary>}
       <div className="world-shade" />
       {fallback && <div className="quiet-architecture"><i/><i/><i/><i/><i/></div>}
     </div>
     <header className="site-header" inert={menu || !!panel}>
-      <a className="brand" href="#headquarters" onClick={e => { e.preventDefault(); go(0); }} aria-label="AECS, back to the beginning"><span className="brand-name">AECS<span className="brand-dot">.</span></span><span className="brand-description">Abroad Education<br/>Consultancy Services</span></a>
+      <a className="brand" href="#headquarters" onClick={e => { e.preventDefault(); go(0); }} aria-label="AECS, back to the beginning"><Image className="brand-logo" src="/brand/aecs-logo.png" alt="Abroad Education Consultancy Services" width={49} height={54} priority/><span className="brand-name">AECS<span className="brand-dot">.</span></span><span className="brand-description">Abroad Education<br/>Consultancy Services</span></a>
       <div className="header-actions"><span className="journey-label"><span className="status-dot"/> A world of possibility</span><button className="header-consult" onClick={()=>setPanel('consultation')}>Let’s talk<Arrow diagonal/></button><button ref={menuButton} className="menu-trigger" aria-expanded={menu} aria-controls="journey-menu" onClick={() => setMenu(!menu)}><span>Explore</span><span className="menu-lines"><i/><i/></span></button></div>
     </header>
 
@@ -161,6 +181,7 @@ export default function Journey() {
     {menu && <div id="journey-menu" ref={menuRef} className="journey-menu" role="dialog" aria-modal="true" aria-labelledby="menu-title"><div className="menu-top"><span id="menu-title">Choose your next chapter.</span><button className="icon-button" onClick={() => setMenu(false)} aria-label="Close journey menu"><Close/></button></div><nav>{chapters.map((c,i) => <button key={c.id} onClick={() => go(i)}><span className="menu-number">{String(i+1).padStart(2,'0')}</span><span>{c.name}</span><Arrow diagonal/></button>)}</nav><p>One world. A thousand possibilities.</p></div>}
     {panel && <JourneyDetails panel={panel} country={country} university={university} story={story} onClose={closePanel} onPanel={setPanel} onGo={go}/>}
     {looping&&<div className="portal-return" aria-hidden="true"/>}
+    {(travelling||travelError)&&<div className="travel-status" role={travelError?'alert':'status'}>{travelError||'Preparing your next space…'}</div>}
     <noscript><div className="noscript-notice">AECS — Abroad Education Consultancy Services. Enable JavaScript to explore the interactive architectural journey.</div></noscript>
   </>;
 }

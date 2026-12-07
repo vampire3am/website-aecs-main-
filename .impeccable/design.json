@@ -4,21 +4,67 @@
   "title": "Design System: AECS",
   "extensions": {
     "shadows": [
-      { "name": "active-chapter-halo", "value": "0 0 0 5px rgba(242,138,0,.15)", "purpose": "Active chapter dot only." }
+      {
+        "name": "active-chapter-halo",
+        "value": "0 0 0 5px rgba(242,138,0,.15)",
+        "purpose": "Active chapter dot only."
+      }
     ],
     "motion": [
-      { "name": "chapter-reveal", "value": ".8s cubic-bezier(.16,1,.3,1)", "purpose": "Opacity, upward reveal and blur removal." },
-      { "name": "drawer-reveal", "value": ".45s cubic-bezier(.16,1,.3,1)", "purpose": "Details drawer reveal." },
-      { "name": "portal-return", "value": "1.4s cubic-bezier(.16,1,.3,1)", "purpose": "Circular light wipe returning to the beginning." }
+      {
+        "name": "chapter-reveal",
+        "value": ".8s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Opacity, upward reveal and blur removal."
+      },
+      {
+        "name": "drawer-reveal",
+        "value": ".45s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Details drawer reveal."
+      },
+      {
+        "name": "portal-return",
+        "value": "1.4s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Circular light wipe returning to the beginning."
+      }
     ],
     "breakpoints": [
-      { "name": "form-single-column-max", "value": "400px" },
-      { "name": "mobile-max", "value": "650px" },
-      { "name": "short-mobile-height-max", "value": "740px" },
-      { "name": "camera-width-below", "value": "760px" },
-      { "name": "compact-desktop-max", "value": "1000px" },
-      { "name": "wide-min", "value": "1800px" }
-    ]
+      {
+        "name": "form-single-column-max",
+        "value": "400px"
+      },
+      {
+        "name": "mobile-max",
+        "value": "650px"
+      },
+      {
+        "name": "short-mobile-height-max",
+        "value": "740px"
+      },
+      {
+        "name": "camera-width-below",
+        "value": "760px"
+      },
+      {
+        "name": "compact-desktop-max",
+        "value": "1000px"
+      },
+      {
+        "name": "wide-min",
+        "value": "1800px"
+      }
+    ],
+    "architecture": {
+      "materials": [
+        "pale stone",
+        "navy curtain wall",
+        "brushed metal",
+        "warm timber",
+        "glass"
+      ],
+      "signageFont": "/fonts/urbanist.ttf",
+      "brandAsset": "/brand/aecs-logo.png",
+      "cameraPath": "src/lib/camera-path.ts"
+    }
   },
   "components": [
     {
@@ -69,7 +115,11 @@
       "Tailored mobile compositions and a quiet architectural fallback."
     ],
     "rules": [
-      { "name": "The Continuity Rule", "body": "Keep chapters inside one persistent world with fixed HTML overlays, header and bottom chapter navigation.", "section": "layout" }
+      {
+        "name": "The Continuity Rule",
+        "body": "Keep chapters inside one persistent world with fixed HTML overlays, header and bottom chapter navigation.",
+        "section": "layout"
+      }
     ],
     "dos": [
       "Do preserve the connected architectural world and chapter-specific mobile layouts.",
