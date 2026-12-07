@@ -23,8 +23,8 @@
 ## Remaining / delivery
 - Direct webhook delivery still needs AECS_ENQUIRY_WEBHOOK_URL; existing AECS counselling page, email, phone, map and prepared WhatsApp requests work independently. A request never claims appointment confirmation.
 - Published reviews describe exam support; no student portrait or admission/visa result has been inferred. Add consented student portraits or further verified stories only when supplied.
-- GitHub push is blocked: its connector was removed and Git Credential Manager has no noninteractive authentication. Reconnect GitHub to sync this upgrade; do not assume main contains it. Source ZIP and local commit will preserve the work.
-- Vercel production upgrade is READY: dpl_GAxL5Y5VqLMpRUervTgKAniwki8q. Public URL https://aecs-infinite-journey.vercel.app verified in native Edge and by unauthenticated HTTP; home, original logo, local font, award photograph, privacy and API status return 200. The live loading state completes. Source was deployed directly from the tested local checkout; GitHub synchronization is still pending.
+- GitHub synchronization restored: upgrade and performance repair pushed to main as 12d653e9b7a7b8804f1a1345d1644ceddd2bb6cf.
+- Vercel production upgrade is READY: dpl_GAxL5Y5VqLMpRUervTgKAniwki8q. Public URL https://aecs-infinite-journey.vercel.app verified in native Edge and by unauthenticated HTTP; home, original logo, local font, award photograph, privacy and API status return 200. The live loading state completes. Source was deployed directly from the tested local checkout; Superseded by the Git-connected performance release below.
 
 ## Performance repair — 7 December 2026
 - Removed both per-frame whole-world reflection/blur passes. Pools retain environment-map reflections.
@@ -33,4 +33,4 @@
 - Pixel ratio capped at 1 (previously 1.4); opaque architectural slabs use Standard materials and rounded geometry has fewer segments.
 - Opt-in ?profile=1 diagnostics show actual render counts. Native Edge observed 0 frames per two seconds at rest in headquarters, destination centre, university gallery and exit, with travel and country selection waking rendering. Not a cross-device FPS benchmark.
 - TypeScript, all 13 tests and production build passed. Consultation overlay opened/closed successfully; globe selection and dragging checked.
-- Release: syncing restored GitHub connection and publishing to existing production project.
+- Release READY: dpl_3KpDHNFMTXpGKwKVAGgLFxiFC3mn, from GitHub commit 12d653e9b7a7b8804f1a1345d1644ceddd2bb6cf. Production alias https://aecs-infinite-journey.vercel.app verified in native Edge. Live 390×844 phone preview also reaches 0 rendered frames per two seconds at rest; mobile menu selection resumes travel. Desktop viewport and normal URL restored after checks.
