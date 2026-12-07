@@ -1,0 +1,19 @@
+# AECS checkpoint
+- Phase 0 complete: confirmed empty repo, user authorized fresh Next.js build and GitHub upload.
+- Phase 1 validated: TypeScript, production build and browser rendering pass. Headquarters uses procedural architecture, no raster stand-in.
+- Phase 2 validated: connected camera travel and About dialog open/close/focus tested in browser; TypeScript passes. Team and achievements await approved content.
+- Phase 3 validated: globe renders real Natural Earth boundaries and land dots; Canada selection and official-source dialog tested. TypeScript passes. Six official study links included; New Zealand returned rate limiting during direct check.
+- Phase 4 validated: TypeScript passes; browser research dialog opens with official course, admissions and fee links. All source endpoints respond except Melbourne, which blocks automated fetches (403). Institutions are independent research references, never represented as AECS partners.
+- Phase 5 validated: TypeScript and 8 enquiry tests pass (validation, size limits, origin checks, proxy-host compatibility, rate limiting, delivery success/failure and unavailable backend). Browser confirms brief download and disabled send with explicit unavailable notice.
+- Phase 6 implementation validated by TypeScript: connected gallery, approved-story content model, local image loading and truthful empty state. Approved student stories remain an external content dependency; editorial completion is pending.
+- Phase 7 validated: final contact dialog, truthful contact availability and illuminated return to headquarters tested in browser; TypeScript passes.
+- Phase 8 engineering pass validated: production build and TypeScript pass. Browser checks cover desktop, 390×844 and 375×667 phone layouts, tablet bounds, chapter menu, dialogs, country selection, institution research, brief download and portal return. No production browser errors observed in final checked flows.
+- Performance: HQ fins are instanced; globe uses one point draw and one line draw; renderer DPR is capped at 1.5 and neighboring environments load lazily. No physical low-end-device benchmark or measured FPS claim is made.
+- Accessibility/fallback: short-phone overlap fixed; chapter focus and dialog-switch focus preserved; menu travel resumes Lenis; simple view removes WebGL and switches back successfully. System reduced motion selects the same lightweight branch and disables motion through CSS; OS preference emulation was not separately exercised in the browser.
+- HTTP integration: home/privacy/status return 200; invalid enquiry 400, configured-origin valid enquiry without a backend 503, foreign origin 403. Webhook delivery success/failure is tested with a mock; no real AECS delivery endpoint was supplied.
+- Architecture: one Canvas; continuous shared floor and spine; camera spline follows native document scroll; Lenis smooths desktop input; HTML overlays stay outside WebGL.
+- Current status: engineering implementation for phases 0–8 is delivered. Editorial content and live service dependencies below remain open; this is not yet a fully connected production launch.
+- Missing approved content: actual logo, business contact details, partner universities, staff, student stories and backend configuration. Do not invent these.
+- References: visited all six in browser. Adopt sparse persistent controls, scroll choreography, material detail and efficient globe geometry. Igloo remained at its loader; no fidelity claim made.
+- Exact next task: supply original AECS brand assets and approved business/staff/student/partner content, configure a real HTTPS enquiry receiver and booking service, finalize the privacy notice, test actual receipt, then deploy to a Node-capable Next.js host and run device performance checks.
+- Delivery: source uploaded to the repository's main branch; no public hosting deployment was requested or performed.

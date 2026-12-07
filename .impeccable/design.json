@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T12:06:12.3612528+05:45",
+  "title": "Design System: AECS",
+  "extensions": {
+    "shadows": [
+      { "name": "active-chapter-halo", "value": "0 0 0 5px rgba(242,138,0,.15)", "purpose": "Active chapter dot only." }
+    ],
+    "motion": [
+      { "name": "chapter-reveal", "value": ".8s cubic-bezier(.16,1,.3,1)", "purpose": "Opacity, upward reveal and blur removal." },
+      { "name": "drawer-reveal", "value": ".45s cubic-bezier(.16,1,.3,1)", "purpose": "Details drawer reveal." },
+      { "name": "portal-return", "value": "1.4s cubic-bezier(.16,1,.3,1)", "purpose": "Circular light wipe returning to the beginning." }
+    ],
+    "breakpoints": [
+      { "name": "form-single-column-max", "value": "400px" },
+      { "name": "mobile-max", "value": "650px" },
+      { "name": "short-mobile-height-max", "value": "740px" },
+      { "name": "camera-width-below", "value": "760px" },
+      { "name": "compact-desktop-max", "value": "1000px" },
+      { "name": "wide-min", "value": "1800px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Rectangular chapter action; source hover, focus, active and disabled states.",
+      "html": "<button class=\"ds-action\"><span>Begin the journey</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;min-height:48px;background:var(--orange,#f28a00);color:#101f33;padding:0 22px;font:650 12px var(--font,'Urbanist Variable',sans-serif);border:0;border-radius:0;cursor:pointer;transition:background .25s,gap .25s}.ds-action svg{width:18px}.ds-action:hover{background:#ffa828;gap:40px}.ds-action:focus-visible{outline:2px solid var(--orange,#f28a00);outline-offset:6px}.ds-action:active{transform:translateY(1px)}.ds-action:disabled{cursor:not-allowed;opacity:.45}@media(max-width:650px){.ds-action{min-height:44px;padding:0 18px;font-size:11px}}@media(prefers-reduced-motion:reduce){.ds-action{transition:none}}"
+    },
+    {
+      "name": "Consultation field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Light-drawer field with visible label and darker amber focus.",
+      "html": "<label class=\"ds-field\">Your name<input autocomplete=\"name\" required></label>",
+      "css": ".ds-field{display:grid;gap:8px;color:#17324c;font:550 12px var(--font,'Urbanist Variable',sans-serif)}.ds-field input{width:100%;border:1px solid #9aafbd;border-radius:0;background:#fff;color:#17324c;min-height:42px;padding:10px 11px;font:400 14px var(--font,'Urbanist Variable',sans-serif);caret-color:#955400}.ds-field input:focus{outline:2px solid #975600;outline-offset:2px}"
+    },
+    {
+      "name": "Destination selector",
+      "kind": "button",
+      "description": "Selected and unselected destination states; state is controlled by the application.",
+      "html": "<div class=\"ds-countries\" role=\"group\" aria-label=\"Select a study destination\"><button aria-pressed=\"true\">UK</button><button aria-pressed=\"false\">Australia</button></div>",
+      "css": ".ds-countries{display:flex;flex-wrap:wrap;gap:7px;max-width:310px}.ds-countries button{background:rgba(20,52,79,.7);border:1px solid #4a6681;border-radius:0;padding:8px 13px;font:400 11px var(--font,'Urbanist Variable',sans-serif);color:#d1dfed;cursor:pointer;transition:background .2s}.ds-countries button[aria-pressed=true]{background:#edf1f3;color:#0a294a;border-color:#edf1f3}.ds-countries button:hover{border-color:var(--orange,#f28a00)}.ds-countries button:focus-visible{outline:2px solid var(--orange,#f28a00);outline-offset:6px}.ds-countries button:active{transform:translateY(1px)}@media(max-width:650px){.ds-countries{max-width:285px}.ds-countries button{font-size:10px;padding:7px 11px}}@media(prefers-reduced-motion:reduce){.ds-countries button{transition:none}}"
+    },
+    {
+      "name": "Chapter menu row",
+      "kind": "nav",
+      "description": "Numbered navigation on the full-screen navy menu.",
+      "html": "<nav class=\"ds-menu\" aria-label=\"Journey chapters\"><button><span>01</span>The beginning</button><button><span>02</span>Meet AECS</button></nav>",
+      "css": ".ds-menu{display:grid;max-width:1000px;background:#08254b;color:var(--paper,#edf1f3)}.ds-menu button{background:none;color:inherit;display:flex;gap:30px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line,rgba(213,232,248,.22));border-radius:0;padding:18px 0;font:450 clamp(24px,3.5vw,48px) var(--font,'Urbanist Variable',sans-serif);letter-spacing:-.03em;cursor:pointer}.ds-menu button span{font-size:11px;color:var(--orange,#f28a00);letter-spacing:0}.ds-menu button:hover{color:var(--orange,#f28a00)}.ds-menu button:focus-visible{outline:2px solid var(--orange,#f28a00);outline-offset:6px}.ds-menu button:active{transform:translateY(1px)}@media(max-width:650px){.ds-menu button{font-size:27px;padding:19px 0;gap:20px}}"
+    },
+    {
+      "name": "Details drawer surface",
+      "kind": "custom",
+      "refersTo": "details-drawer",
+      "description": "Static surface sample; production drawer supplies modal behavior and a blurred backdrop.",
+      "html": "<section class=\"ds-drawer\"><h2>About AECS</h2><p>Abroad Education Consultancy Services.</p></section>",
+      "css": ".ds-drawer{width:min(580px,100%);background:#edf1f3;color:#17324c;color-scheme:light;padding:38px 42px;font-family:var(--font,'Urbanist Variable',sans-serif)}.ds-drawer h2{font-size:36px;font-weight:500;line-height:1.12;letter-spacing:-.035em;margin:0;padding-bottom:24px;border-bottom:1px solid #c1cdd4}.ds-drawer p{font-size:14px;line-height:1.7;max-width:64ch}@media(max-width:650px){.ds-drawer{padding:25px}.ds-drawer h2{font-size:30px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One persistent architectural journey",
+    "overview": "Monumental pale stone, navy, glass and precise orange light form one connected 3D world. HTML headings, controls and a light details drawer carry readable content while the architecture leads. The direction is pinned in PRODUCT.md and .impeccable/surface.md.",
+    "keyCharacteristics": [
+      "Continuous camera travel through seven chapters.",
+      "Generous Urbanist lettering and restrained rectangular controls.",
+      "Tailored mobile compositions and a quiet architectural fallback."
+    ],
+    "rules": [
+      { "name": "The Continuity Rule", "body": "Keep chapters inside one persistent world with fixed HTML overlays, header and bottom chapter navigation.", "section": "layout" }
+    ],
+    "dos": [
+      "Do preserve the connected architectural world and chapter-specific mobile layouts.",
+      "Do keep readable content and essential controls in HTML.",
+      "Do retain plain-text AECS until an original logo is supplied."
+    ],
+    "donts": [
+      "Don't replace the journey with stacked marketing sections or a card grid.",
+      "Don't introduce pill buttons, a second typeface or invented branding.",
+      "Don't fabricate student outcomes, partnerships, portraits or business details."
+    ]
+  }
+}
