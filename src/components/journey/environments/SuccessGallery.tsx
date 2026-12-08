@@ -101,8 +101,8 @@ export default function SuccessGallery({ onStory }: { onStory: (id: string) => v
     })}
     <Pendant position={[-8.8, 9.7, 5]} radius={.8} />
     <Pendant position={[8.8, 9.7, -7]} radius={.8} />
-    <RecognitionPanel imageUrl="/brand/pearson-top-achiever-trophies.webp" x={7.5} />
-    <RecognitionPanel imageUrl="/brand/pearson-award-ceremony.webp" x={12.8} />
+    <RecognitionPanel imageUrl="/office/trophy-2024.png" x={7.5} />
+    <RecognitionPanel imageUrl="/office/trophy-2025.png" x={12.8} />
     <GallerySpotlight side={-1} />
     <GallerySpotlight side={1} />
   </group>;

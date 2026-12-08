@@ -7,6 +7,7 @@ import { chapters } from '@/lib/chapters';
 import { Arrow, Close, GlobeIcon } from './Icons';
 import { destinations, type DestinationId } from '@/lib/destinations';
 import { universities } from '@/lib/universities';
+import Soundscape from './Soundscape';
 import JourneyDetails from './JourneyDetails';
 import { studentStories } from '@/content/students';
 import Image from 'next/image';
@@ -161,7 +162,7 @@ export default function Journey() {
       <div className="journey-stage">
         <div className="chapter-coordinate"><span>{String(active + 1).padStart(2, '0')}</span><span className="coordinate-line"/><span>{chapter.place}</span></div>
         <section className="chapter-copy" key={chapter.id} aria-labelledby="chapter-title">
-          <h1 id="chapter-title" tabIndex={-1} ref={heading}>{chapter.title[0]}<br/><span>{chapter.title[1]}</span></h1>
+          <h1 id="chapter-title" tabIndex={-1} ref={heading}>{chapter.title[0].split(" ").map((word,i)=><span className="title-word" key={i} style={{animationDelay:`${i*45}ms`}}>{word}{" "}</span>)}<br/><span className="title-second">{chapter.title[1]}</span></h1>
           <p className="chapter-description">{chapter.description}</p>
           {chapter.id === 'reception' && <div className="chapter-links">{[['about','About AECS'],['team','Our team'],['achievements','Achievements']].map(([id,label])=><button key={id} onClick={()=>setPanel(id)}>{label}<Arrow diagonal/></button>)}</div>}
           {chapter.id === 'destinations' && <><div className="country-picker" role="group" aria-label="Select a study destination">{destinations.map(d=><button key={d.id} aria-pressed={country===d.id} onClick={()=>selectCountry(d.id)}>{d.short}</button>)}</div><div className="globe-controls"><button onClick={()=>setTurn(v=>v+1)}>Rotate globe <span aria-hidden="true">↻</span></button><span>or drag to explore</span></div></>}
@@ -176,7 +177,7 @@ export default function Journey() {
       </div>
     </main>
 
-    <footer className="journey-footer" inert={menu || !!panel}>
+    <Soundscape active={active} country={country} reduced={reduced}/><footer className="journey-footer" inert={menu || !!panel}>
       <button className="scroll-hint" onClick={() => active===chapters.length-1?restart():go(active+1)}><span className="mouse-icon"><i/></span><span>{active===chapters.length-1?'Return to the beginning':'Scroll to discover'}</span></button>
       <nav className="chapter-track" aria-label="Journey chapters">{chapters.map((c,i) => <button key={c.id} className={i === active ? 'active' : ''} aria-label={`${i+1}. ${c.name}`} aria-current={i===active?'step':undefined} onClick={() => go(i)}><span className="track-dot"/><span className="track-label">{c.name}</span></button>)}</nav>
       <label className="quality-control">Rendering<select aria-label="Rendering quality" value={quality} disabled={fallback} onChange={e=>setQuality(e.target.value as RenderQuality)}><option value="auto">Adaptive</option><option value="high">Detailed</option><option value="low">Light</option></select></label><button className="mode-toggle" onClick={() => setSimple(!simple)} disabled={reduced||supported===false} aria-pressed={fallback}><GlobeIcon/><span>{fallback ? (reduced ? 'Reduced motion' : 'Simple view') : 'Immersive view'}</span></button>

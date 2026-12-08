@@ -1,10 +1,11 @@
+import PortalLight from './PortalLight';
 import { Slab,LightStrip,Label3D } from './InteriorKit';
 import {Arcade,Vault} from './Atelier';
 const connections=[{z:-7,depth:22,name:'WELCOME TO AECS'},{z:-52,depth:8,name:'GLOBAL DESTINATIONS'},{z:-92,depth:8,name:'UNIVERSITY RESEARCH'},{z:-132,depth:8,name:'YOUR CONSULTATION'},{z:-172,depth:8,name:'STUDENT PERSPECTIVES'},{z:-212,depth:8,name:'YOUR NEXT CHAPTER'}];
 export default function Passages(){
  return <group>{connections.map(({z,depth,name},index)=><group key={z} position={[0,0,z]}>
   <Slab position={[0,-.18,0]} size={[11,.3,depth]} color="#a69f8e"/>
-  <Vault width={11.5} depth={depth} height={10.3} color={index%2?'#7c897f':'#b0a18b'}/>
+  <PortalLight z={0}/><Vault width={11.5} depth={depth} height={10.3} color={index%2?'#7c897f':'#b0a18b'}/>
   {[-1,1].map(side=><group key={side}>
    <Slab position={[side*5.55,4.3,0]} size={[.07,8.6,depth]} material="glass"/>
    <Slab position={[side*5.55,.45,0]} size={[.22,.9,depth]} color="#8d8e7e"/>

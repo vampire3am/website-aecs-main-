@@ -25,7 +25,7 @@ function CameraRig({progress,reset,onChapter}:Pick<WorldProps,'progress'|'reset'
  const path=useMemo(()=>new THREE.CatmullRomCurve3(cameraPoints.map(p=>new THREE.Vector3(...p)),false,'catmullrom',.12),[]);
  const gaze=useMemo(()=>new THREE.CatmullRomCurve3(cameraTargets.map(p=>new THREE.Vector3(...p)),false,'catmullrom',.15),[]);
  const position=useMemo(()=>new THREE.Vector3(),[]),target=useMemo(()=>new THREE.Vector3(),[]),currentTarget=useRef(new THREE.Vector3(...cameraTargets[0]));
- const value=useRef(progress.current),chapter=useRef(-1);
+ const value=useRef(progress.current),chapter=useRef(-1),motion=useRef({z:camera.position.z,time:0});
  useEffect(()=>{value.current=clampProgress(progress.current);path.getPoint(value.current,position);camera.position.copy(position);gaze.getPoint(value.current,currentTarget.current);camera.lookAt(currentTarget.current);invalidate();},[reset,camera,path,gaze,position,progress,invalidate]);
  useFrame((state,delta)=>{
   value.current=THREE.MathUtils.damp(value.current,clampProgress(progress.current),5.5,Math.min(delta,.05));
@@ -36,6 +36,7 @@ function CameraRig({progress,reset,onChapter}:Pick<WorldProps,'progress'|'reset'
   const perspective=camera as THREE.PerspectiveCamera;
   const fov=phone?58:size.width<1100?51:46;
   if(Math.abs(perspective.fov-fov)>.01){perspective.fov=fov;perspective.updateProjectionMatrix();}
+  const now=performance.now();if(now-motion.current.time>70){window.dispatchEvent(new CustomEvent("aecs-motion",{detail:Math.min(1,Math.abs(position.z-motion.current.z)/4)}));motion.current={z:position.z,time:now};}
   const next=chapterAtCameraZ(position.z);if(next!==chapter.current){chapter.current=next;onChapter(next);}
   camera.position.copy(position);currentTarget.current.lerp(target,1-Math.exp(-Math.min(delta,.05)*8));camera.lookAt(currentTarget.current);
   if(Math.abs(value.current-progress.current)>.00001||currentTarget.current.distanceToSquared(target)>.00001)invalidate();
