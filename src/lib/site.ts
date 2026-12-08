@@ -11,4 +11,6 @@ export const contact={
   map:'https://maps.app.goo.gl/UjLWJpuLMvZbQV4JA',
   hours:'Sunday–Friday 06:30–19:00 · Saturday 08:00–14:00',
   bookingUrl,
+  // Linked by the official AECS website supplied by the user; checked 7 December 2026.
+  social:[{name:'Instagram',url:'https://www.instagram.com/abroadeducation.np/'},{name:'TikTok',url:'https://www.tiktok.com/@aecsnepal'}],
 };

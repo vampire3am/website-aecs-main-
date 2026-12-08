@@ -1,3 +1,4 @@
+import { Arcade,Vault } from '../architecture/Atelier';
 import { Suspense, useMemo } from 'react';
 import { useTexture } from '@react-three/drei';
 import { Object3D } from 'three';
@@ -47,7 +48,7 @@ function GallerySpotlight({ side }: { side: number }) {
   }, [side]);
   return <>
     <primitive object={target} />
-    <spotLight position={[side * 11, 11.4, 3]} target={target} intensity={120} distance={25} angle={.8} penumbra={.85} color="#ffe4bd" />
+    
   </>;
 }
 
@@ -68,7 +69,7 @@ export default function SuccessGallery({ onStory }: { onStory: (id: string) => v
   const artworkWidth = Math.max(.6, Math.min(4.2, spacing - 1.2));
 
   return <group position={[0, 0, -192]}>
-    <RoomShell width={32} depth={36} height={13} tone="light" />
+    <RoomShell width={32} depth={36} height={13} tone="light" ceiling={false}/><Vault width={32} height={16} color="#cec2ac"/>{[-14,0,14].map(z=><Arcade key={z} position={[0,0,z]} width={31} height={16.2} color="#c3b699"/>)}
     {/* Rails and wall bays are architecture, never empty testimonials. */}
     {[-1, 1].map(side => <group key={side}>
       <Slab position={[side * 14.5, 10.8, 0]} size={[.12, .16, 29]} material="metal" />

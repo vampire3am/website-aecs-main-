@@ -1,23 +1,13 @@
+import {Arcade,ReadingTable} from '../architecture/Atelier';
+import {contact} from '@/lib/site';
 import { Label3D, LightStrip, LoungeChair, Planter, ResourceTotem, RoomShell, Slab } from '../architecture/InteriorKit';
 
-function Aperture({ z, index }: { z: number; index: number }) {
-  const halfWidth = 6.6 - index * .18;
-  const height = 11.4 - index * .22;
-  return <group position={[0, 0, z]}>
-    {[-1, 1].map(side => <group key={side}>
-      <Slab position={[side * halfWidth, height / 2, 0]} size={[.5, height, .9]} material="metal" color="#a5adb0" radius={.08} />
-      <LightStrip position={[side * (halfWidth - .28), height / 2, .48]} size={[.055, height - .3, .055]} color="#ffcf91" intensity={2.2} />
-      <Slab position={[side * (halfWidth + .6), height / 2, -.3]} size={[.16, height - .4, .45]} material="navy" />
-    </group>)}
-    <Slab position={[0, height, 0]} size={[halfWidth * 2 + .5, .5, .9]} material="metal" color="#bac1c0" radius={.08} />
-    <LightStrip position={[0, height - .28, .48]} size={[halfWidth * 2 - .3, .055, .055]} color="#ffcf91" intensity={2.2} />
-  </group>;
-}
+function Aperture({z,index}:{z:number;index:number}) {return <Arcade position={[0,0,z]} width={13.2-index*.36} height={13.4-index*.22} depth={.65} color={index%2?'#93836c':'#c6b596'}/>;}
 
 export default function FinalPortal({ onReturn,onContact }: { onReturn: () => void;onContact:()=>void }) {
   return <group position={[0, 0, -232]}>
-    <group position={[0, 0, -4]}><RoomShell width={32} depth={40} height={13} tone="dark" /></group>
-    {/* Nested openings express the return journey; the eight-unit aisle stays open. */}
+    <group position={[0, 0, -4]}><RoomShell width={32} depth={40} height={15} ceiling={false} tone="dark" /></group>
+    <mesh position={[0,5.8,-26]}><circleGeometry args={[4.8,64]}/><meshBasicMaterial color="#ead6a8" toneMapped={false}/></mesh><ReadingTable position={[-11,0,-8]}/><Label3D text={contact.email} position={[11,4.6,1]} size={.25} maxWidth={6}/><Label3D text={contact.phone} position={[11,4.05,1]} size={.23} maxWidth={6}/>{/* Nested openings express the return journey; the eight-unit aisle stays open. */}
     {[4, -1, -6, -11, -16].map((z, index) => <Aperture key={z} z={z} index={index} />)}
     <group onClick={event => { event.stopPropagation(); onReturn(); }}>
       <Aperture z={-21} index={5} />
@@ -46,7 +36,7 @@ export default function FinalPortal({ onReturn,onContact }: { onReturn: () => vo
     <ResourceTotem position={[10.5, .4, 5]} title="Contact AECS" subtitle="Start a conversation" onClick={onContact} rotation={-.25} />
     <Label3D text="Contact" position={[11, 6.2, 1]} size={.4} color="#d9e4e8" maxWidth={4} />
     <LightStrip position={[11, 5.5, 1]} size={[3.5, .035, .05]} color="#ffd49a" intensity={1.4} />
-    <pointLight position={[-8, 9, 2]} color="#ffd7a1" intensity={100} distance={23} />
-    <pointLight position={[0, 9, -17]} color="#ffcb88" intensity={130} distance={23} />
+    
+    
   </group>;
 }

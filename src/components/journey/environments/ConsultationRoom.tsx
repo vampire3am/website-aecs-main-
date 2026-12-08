@@ -1,3 +1,4 @@
+import { Fluting,ContactShade,ReadingTable } from '../architecture/Atelier';
 import { Shape } from 'three';
 import {
   BookStack, Label3D, LightStrip, LoungeChair, Monitor, Pendant, Planter, RoomShell, Slab,
@@ -33,7 +34,7 @@ function CounsellingDesk() {
   </group>;
 }
 
-export default function ConsultationRoom() {
+export default function ConsultationRoom({onConsultation}:{onConsultation:()=>void}) {
   return <group position={[0, 0, -152]}>
     <RoomShell width={32} depth={36} height={13} tone="light" />
     {/* Flush floor inlays mark the furnished zones beside the travel route. */}
@@ -64,12 +65,12 @@ export default function ConsultationRoom() {
     </group>)}
     <BookStack position={[6.2, 3.22, -15.5]} />
     <Planter position={[13.8, 0, -12.8]} scale={.8} />
-    <CounsellingDesk />
+    <group onClick={e=>{e.stopPropagation();onConsultation();}} onPointerOver={()=>{document.body.style.cursor="pointer";}} onPointerOut={()=>{document.body.style.cursor="";}}><CounsellingDesk /><Label3D text="PREPARE YOUR CONSULTATION" position={[7,3.1,-2.7]} size={.21} maxWidth={4}/></group><ContactShade position={[7,.03,-4]} size={[9,10]}/><ReadingTable position={[-9,0,8]}/><Fluting position={[9.5,3.4,-16.7]} width={10} height={6.2} count={52}/>
     <LoungeChair position={[7, 0, -7.3]} rotation={0} color="#16354d" />
     <LoungeChair position={[6.8, 0, -.3]} rotation={Math.PI} color="#c98a4e" />
     <LoungeChair position={[10.2, 0, -.9]} rotation={Math.PI - .35} color="#dfd7c8" />
     <Pendant position={[7, 9.5, -4]} radius={2.25} />
-    <pointLight position={[7, 7.5, -4]} intensity={135} distance={20} color="#ffdfb3" />
+    
     {/* Upholstered waiting nook and layered acoustic panels on the left. */}
     {[-11, -5, 1, 7].map((z, i) => <group key={z} position={[-15.55, 0, z]}>
       <Slab position={[0, 5.5, 0]} size={[.24, 8.6, 4.8]} material="wood" />
@@ -86,6 +87,6 @@ export default function ConsultationRoom() {
     <Planter position={[-12.5, 0, 11.7]} scale={1.1} />
     <Planter position={[14.3, 0, 12.5]} scale={.9} />
     {[-1, 1].map(side => <LightStrip key={side} position={[side * 6, 12.5, 0]} size={[.08, .06, 30]} color="#ffe7c6" intensity={1.1} />)}
-    <pointLight position={[-9, 8, -4]} intensity={70} distance={19} color="#ffe7ca" />
+    
   </group>;
 }

@@ -11,6 +11,7 @@ import JourneyDetails from './JourneyDetails';
 import { studentStories } from '@/content/students';
 import Image from 'next/image';
 import { prepareJourney } from './scene-loading';
+import type {RenderQuality} from '@/lib/render-policy';
 import {chapterForProgress} from '@/lib/camera-path';
 
 const World = dynamic(() => import('./World'), { ssr: false, loading: () => <div className="world-loading">Preparing your journey<span className="loading-line" /></div> });
@@ -38,16 +39,19 @@ export default function Journey() {
   const selectUniversity = useCallback((id:string)=>{setUniversity(id);setPanel('university');},[]);
   const selectCountry = useCallback((id:DestinationId)=>{setCountry(id);setUniversity(universities.find(u=>u.country===id)?.id??'bristol');},[]);
   const closePanel = useCallback(() => setPanel(null), []);
+  const [quality,setQuality]=useState<RenderQuality>('auto');
   const [simple, setSimple] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [ready, setReady] = useState(false);
+  const cameraReports=useRef(false);
   const [load, setLoad] = useState(0);
   const [travelling,setTravelling]=useState(false);
+  const [preloadThrough,setPreloadThrough]=useState(1);
   const [travelError,setTravelError]=useState('');
   const navigationRequest=useRef(0);
   const [supported, setSupported] = useState<boolean | null>(null);
-  const worldFailure=useCallback(()=>setSupported(false),[]);
-  const worldReady=useCallback(()=>setReady(true),[]);
+  const worldFailure=useCallback(()=>{cameraReports.current=false;setSupported(false);},[]);
+  const worldReady=useCallback(()=>{cameraReports.current=true;setReady(true);},[]);
   const restoredLocation=useRef(false);
   const lenis = useRef<Lenis | null>(null);
   const heading=useRef<HTMLHeadingElement>(null);
@@ -73,13 +77,13 @@ export default function Journey() {
     const scroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       progress.current = max > 0 ? Math.max(0,Math.min(1,scrollY / max)) : 0;
-      setActive(chapterForProgress(progress.current));
+      if(!cameraReports.current||reduced||simple)setActive(chapterForProgress(progress.current));
     };
     const resize=()=>{const top=progress.current*(document.documentElement.scrollHeight-innerHeight);lenis.current?.resize();if(lenis.current)lenis.current.scrollTo(top,{immediate:true});else window.scrollTo({top,behavior:'instant'});scroll();};
     addEventListener('scroll', scroll, { passive: true });
     addEventListener('resize', resize); scroll();
     if (!reduced && !simple) {
-      const smooth = new Lenis({ autoRaf: true, duration: 1.25, smoothWheel: true, syncTouch: false });
+      const smooth = new Lenis({ autoRaf: true, duration: .85, smoothWheel: true, syncTouch: false });
       lenis.current = smooth;
     }
     return () => { removeEventListener('scroll', scroll); removeEventListener('resize', resize); lenis.current?.destroy(); lenis.current = null; };
@@ -91,14 +95,14 @@ export default function Journey() {
     setTravelError('');
     if(!simple&&!reduced&&supported!==false){
       setTravelling(true);
-      try{await prepareJourney(active,index);}catch{if(request===navigationRequest.current){setTravelling(false);setTravelError('This space could not load. Try again or use simple view.');}return;}
+      try{await prepareJourney(active,index);setPreloadThrough(old=>Math.max(old,Math.min(6,index+1)));await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));}catch{if(request===navigationRequest.current){setTravelling(false);setTravelError('This space could not load. Try again or use simple view.');}return;}
       if(request!==navigationRequest.current)return;
       setTravelling(false);
     }
     pendingFocus.current=index;
     lenis.current?.start();
     const top = (document.documentElement.scrollHeight - innerHeight) * index / Math.max(1, chapters.length - 1);
-    if (lenis.current) lenis.current.scrollTo(top, { duration: 1.8 });
+    if (lenis.current) lenis.current.scrollTo(top, { duration: 1.35 });
     else window.scrollTo({ top, behavior: reduced ? 'instant' : 'smooth' });
     history.replaceState(null, '', `#${chapters[index].id}`);
   };
@@ -144,7 +148,7 @@ export default function Journey() {
   return <>
     <a className="skip-link" href="#journey-content">Skip to journey content</a>
     <div className={`world-shell ${fallback ? 'is-simple' : ''}`} aria-hidden="true">
-      {!fallback && supported && <WorldBoundary onFailure={worldFailure}><World paused={menu||!!panel} progress={progress} active={active} onReady={worldReady} onProgress={setLoad} onSelect={setPanel} selected={country} onCountry={selectCountry} turn={turn} university={university} onUniversity={selectUniversity} onStory={selectStory} reset={reset} onReturn={restart} onFailure={worldFailure}/></WorldBoundary>}
+      {!fallback && supported && <WorldBoundary onFailure={worldFailure}><World preloadThrough={preloadThrough} onChapter={setActive} quality={quality} paused={menu||!!panel} progress={progress} active={active} onReady={worldReady} onProgress={setLoad} onSelect={setPanel} selected={country} onCountry={selectCountry} turn={turn} university={university} onUniversity={selectUniversity} onStory={selectStory} reset={reset} onReturn={restart} onFailure={worldFailure}/></WorldBoundary>}
       <div className="world-shade" />
       {fallback && <div className="quiet-architecture"><i/><i/><i/><i/><i/></div>}
     </div>
@@ -153,7 +157,7 @@ export default function Journey() {
       <div className="header-actions"><span className="journey-label"><span className="status-dot"/> A world of possibility</span><button className="header-consult" onClick={()=>setPanel('consultation')}>Let’s talk<Arrow diagonal/></button><button ref={menuButton} className="menu-trigger" aria-expanded={menu} aria-controls="journey-menu" onClick={() => setMenu(!menu)}><span>Explore</span><span className="menu-lines"><i/><i/></span></button></div>
     </header>
 
-    <main id="journey-content" className="journey-scroll" inert={menu || !!panel} style={{ height: `${Math.max(1, chapters.length - 1) * 150 + 100}svh` }}>
+    <main id="journey-content" className="journey-scroll" inert={menu || !!panel} style={{ height: `${Math.max(1, chapters.length - 1) * 125 + 100}svh` }}>
       <div className="journey-stage">
         <div className="chapter-coordinate"><span>{String(active + 1).padStart(2, '0')}</span><span className="coordinate-line"/><span>{chapter.place}</span></div>
         <section className="chapter-copy" key={chapter.id} aria-labelledby="chapter-title">
@@ -175,7 +179,7 @@ export default function Journey() {
     <footer className="journey-footer" inert={menu || !!panel}>
       <button className="scroll-hint" onClick={() => active===chapters.length-1?restart():go(active+1)}><span className="mouse-icon"><i/></span><span>{active===chapters.length-1?'Return to the beginning':'Scroll to discover'}</span></button>
       <nav className="chapter-track" aria-label="Journey chapters">{chapters.map((c,i) => <button key={c.id} className={i === active ? 'active' : ''} aria-label={`${i+1}. ${c.name}`} aria-current={i===active?'step':undefined} onClick={() => go(i)}><span className="track-dot"/><span className="track-label">{c.name}</span></button>)}</nav>
-      <button className="mode-toggle" onClick={() => setSimple(!simple)} disabled={reduced||supported===false} aria-pressed={fallback}><GlobeIcon/><span>{fallback ? (reduced ? 'Reduced motion' : 'Simple view') : 'Immersive view'}</span></button>
+      <label className="quality-control">Rendering<select aria-label="Rendering quality" value={quality} disabled={fallback} onChange={e=>setQuality(e.target.value as RenderQuality)}><option value="auto">Adaptive</option><option value="high">Detailed</option><option value="low">Light</option></select></label><button className="mode-toggle" onClick={() => setSimple(!simple)} disabled={reduced||supported===false} aria-pressed={fallback}><GlobeIcon/><span>{fallback ? (reduced ? 'Reduced motion' : 'Simple view') : 'Immersive view'}</span></button>
     </footer>
 
     {menu && <div id="journey-menu" ref={menuRef} className="journey-menu" role="dialog" aria-modal="true" aria-labelledby="menu-title"><div className="menu-top"><span id="menu-title">Choose your next chapter.</span><button className="icon-button" onClick={() => setMenu(false)} aria-label="Close journey menu"><Close/></button></div><nav>{chapters.map((c,i) => <button key={c.id} onClick={() => go(i)}><span className="menu-number">{String(i+1).padStart(2,'0')}</span><span>{c.name}</span><Arrow diagonal/></button>)}</nav><p>One world. A thousand possibilities.</p></div>}

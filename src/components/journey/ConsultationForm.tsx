@@ -16,9 +16,11 @@ export default function ConsultationForm({ destination }: { destination:string }
     const text=`AECS — My consultation brief\n\nName: ${form.name||'Not provided'}\nEmail: ${form.email||'Not provided'}\nDestination: ${form.destination}\nStudy level: ${form.level}\nSubject: ${form.subject||'Not decided'}\nPreferred date: ${form.preferredDate||'Not decided'}\n\nQuestions & goals\n${form.message||'Add the questions you want to discuss.'}\n\nThis is a personal planning document. No enquiry has been sent and no appointment is confirmed.\n`;
     const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='AECS-my-consultation-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setSaved(true);
   };
+  const whatsappUrl=contact.whatsapp+'?text='+encodeURIComponent('Hello AECS, I would like a counselling consultation.\nName: '+form.name+'\nEmail: '+form.email+'\nDestination: '+form.destination+'\nStudy level: '+form.level+'\nSubject: '+form.subject+'\nPreferred date (UTC): '+(form.preferredDate||'To discuss')+'\nQuestions: '+form.message);
   const submit=async(e:FormEvent)=>{
     e.preventDefault();const validated=validateEnquiry(form);
     if(!validated.ok){setResult({kind:'error',text:validated.error});return;}
+    if(available===false){window.open(whatsappUrl,'_blank','noopener,noreferrer');setResult({kind:'success',text:'Your request is prepared. Review and send it in WhatsApp. An appointment is confirmed only when AECS agrees a date and time.'});return;}
     setPending(true);setResult(null);
     try{const response=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form),signal:AbortSignal.timeout(15000)});const data=await response.json();setResult({kind:response.ok?'success':'error',text:response.ok?data.message:data.error});}catch{setResult({kind:'error',text:'Your enquiry could not be sent. Check your connection, save your brief and try again.'});}finally{setPending(false);}
   };
@@ -32,8 +34,8 @@ export default function ConsultationForm({ destination }: { destination:string }
     <label className="consent-label"><input type="checkbox" checked={form.consent} onChange={e=>update('consent',e.target.checked)}/><span>I agree to be contacted about this enquiry. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy information</a></span></label>
     {available===false&&<p className="form-notice">Send your brief to the AECS front desk through WhatsApp, or save a copy. Direct website delivery is not connected.</p>}
     {result&&<p className={`form-result ${result.kind}`} role={result.kind==='error'?'alert':'status'}>{result.text}</p>}
-    <div className="form-actions"><button type="submit" className="primary-action" disabled={pending||available!==true}>{pending?'Sending…':available===null?'Checking availability…':'Send enquiry'}<Arrow/></button><button type="button" className="save-brief" onClick={save}>Save my brief<Arrow diagonal/></button></div>
-    <a className="source-link" href={`${contact.whatsapp}?text=${encodeURIComponent(`Hello AECS, I would like a counselling consultation.\nName: ${form.name}\nDestination: ${form.destination}\nStudy level: ${form.level}\nSubject: ${form.subject}\nPreferred date (UTC): ${form.preferredDate||'To discuss'}\nQuestions: ${form.message}`)}`} target="_blank" rel="noopener noreferrer">Review my request in WhatsApp<Arrow diagonal/></a>
+    <div className="form-actions"><button type="submit" className="primary-action" disabled={pending||available===null}>{pending?'Sending…':available===null?'Checking availability…':available===false?'Prepare WhatsApp request':'Send enquiry'}<Arrow/></button><button type="button" className="save-brief" onClick={save}>Save my brief<Arrow diagonal/></button></div>
+    <a className="source-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Review my request in WhatsApp<Arrow diagonal/></a>
     <p className="content-note">WhatsApp opens with your brief for you to review and send. This does not confirm an appointment.</p>
     {saved&&<p role="status" className="content-note">Your brief has been downloaded. No enquiry has been sent.</p>}
   </form></>;

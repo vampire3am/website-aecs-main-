@@ -1,15 +1,16 @@
 import { Suspense, useMemo, useState } from 'react';
 import { RoundedBox, Text } from '@react-three/drei';
 import type { ThreeElements } from '@react-three/fiber';
+import {architecturalSurface,unitBlock} from './surfaces';
 import BlockInstances from './BlockInstances';
 
 type Vec3=[number,number,number];
 type Material='stone'|'navy'|'metal'|'wood'|'glass';
-const finishes={stone:{color:'#c6d1d5',roughness:.43,metalness:.08},navy:{color:'#082e53',roughness:.26,metalness:.3},metal:{color:'#8b9da5',roughness:.23,metalness:.85},wood:{color:'#98714e',roughness:.78,metalness:0},glass:{color:'#78a8bb',roughness:.07,metalness:.2}};
+const finishes={stone:{color:'#d1c6b0',roughness:.43,metalness:.08},navy:{color:'#082e53',roughness:.26,metalness:.3},metal:{color:'#ac9774',roughness:.23,metalness:.85},wood:{color:'#90724e',roughness:.78,metalness:0},glass:{color:'#78a8bb',roughness:.07,metalness:.2}};
 export function Slab({position,size,color,material='stone',rotation,radius=0,...props}:{position:Vec3;size:Vec3;color?:string;material?:Material;rotation?:Vec3;radius?:number}&Pick<ThreeElements['mesh'],'onClick'|'onPointerOver'|'onPointerOut'|'visible'>){
   const finish=finishes[material];
-  const surface=material==='glass'?<meshPhysicalMaterial {...finish} color={color??finish.color} transparent opacity={.22} clearcoat={.8} envMapIntensity={.7}/>:<meshStandardMaterial {...finish} color={color??finish.color} envMapIntensity={material==='metal'?1.3:.7}/>;
-  return radius>0?<RoundedBox args={size} radius={Math.min(radius,...size.map(v=>v/2-.001))} smoothness={2} position={position} rotation={rotation} castShadow receiveShadow {...props}>{surface}</RoundedBox>:<mesh position={position} scale={size} rotation={rotation} castShadow={material!=='glass'} receiveShadow {...props}><boxGeometry/>{surface}</mesh>;
+  const surface=<primitive attach="material" object={architecturalSurface(material,color??finish.color,finish.roughness,finish.metalness)} dispose={null}/>;
+  return radius>0?<RoundedBox args={size} radius={Math.min(radius,...size.map(v=>v/2-.001))} smoothness={2} position={position} rotation={rotation} castShadow receiveShadow {...props}>{surface}</RoundedBox>:<mesh position={position} scale={size} rotation={rotation} castShadow={material!=='glass'} receiveShadow {...props}><primitive attach="geometry" object={unitBlock} dispose={null}/>{surface}</mesh>;
 }
 export function LightStrip({position,size,color='#ffad47',intensity=2}:{position:Vec3;size:Vec3;color?:string;intensity?:number}){
   return <mesh position={position} scale={size}><boxGeometry/><meshStandardMaterial color={color} emissive={color} emissiveIntensity={intensity} toneMapped={false}/></mesh>;

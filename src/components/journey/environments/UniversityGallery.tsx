@@ -1,3 +1,5 @@
+import { Arcade,Fluting } from '../architecture/Atelier';
+import { programmeResources } from '@/content/programmes';
 import { universities } from '@/lib/universities';
 import {
   Label3D, LightStrip, LoungeChair, Pendant, Planter, ResourceTotem, RoomShell, Slab,
@@ -73,7 +75,7 @@ export default function UniversityGallery({ selected, onUniversity }: { selected
         <Label3D text={university.name} position={[0, 6.1, -2.66]} size={.38} maxWidth={5.6} color="#ffffff" />
         <Label3D text={university.city} position={[0, 5.15, -2.65]} size={.22} maxWidth={5.5} color="#bdcddd" />
         <Label3D text={`COURSES / ADMISSIONS`} position={[0, 4.45, -2.65]} size={.17} maxWidth={5.5} color="#f4ad58" />
-        <ResearchPavilion variant={index} />
+        <ResearchPavilion variant={index} /><Fluting position={[side*3,1,-2.3]} width={4.5} height={6} count={16} rotation={Math.PI/2} color={["#7e6a52","#96a59b","#6f5b46","#b3966f","#a1adb0","#8c7b55"][index]}/>{index%2===0&&<Arcade position={[0,.8,-1.8]} width={5.5} height={6.4} depth={.18} color="#b4aa95"/>}{programmeResources[university.id]&&<Label3D text={programmeResources[university.id].name} position={[0,3.85,-2.65]} size={.2} maxWidth={5.4} color="#e7d0a8"/>}
         {/* Shared totem supplies pointer hover feedback and calls the existing HTML flow. */}
         <ResourceTotem position={[-side * 2.4, 0, 3.75]} title={university.name} subtitle="University resources" selected={active} onClick={() => onUniversity(university.id)} />
       </group>;
@@ -90,7 +92,7 @@ export default function UniversityGallery({ selected, onUniversity }: { selected
       <Planter position={[side * 14.6, 0, 14.3]} scale={.9} />
       <Pendant position={[side * 10.5, 10.5, 14]} radius={1} />
     </group>)}
-    <pointLight position={[0, 9, -5]} intensity={100} color="#d3e9ff" distance={30} />
-    <pointLight position={[0, 9, 10]} intensity={85} color="#ffe6cd" distance={25} />
+    
+    
   </group>;
 }

@@ -64,6 +64,19 @@
       "signageFont": "/fonts/urbanist.ttf",
       "brandAsset": "/brand/aecs-logo.png",
       "cameraPath": "src/lib/camera-path.ts"
+    },
+    "atelier": {
+      "palette": {
+        "limestone": "#d8cdb9",
+        "bronze": "#ac9774",
+        "sky": "#72858b",
+        "paper": "#f5f0e6"
+      },
+      "typography": {
+        "displayItalic": "Fraunces",
+        "body": "Urbanist Variable"
+      },
+      "rendering": "Demand rendering, persistent fixed-count lighting, shader warm-up, adaptive pixel density"
     }
   },
   "components": [
